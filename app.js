@@ -1,8 +1,8 @@
 const $=s=>document.querySelector(s),board=$('section'),sheet=$('dialog'),field=$('textarea'),article=$('article'),q=$('input'),fav=$('#fav'),action=$('#action'),leave=$('#leave')
-const key='lodowka-v1',papers=['#fff1c8','#ffe0c9','#fff8e4','#dfecdf','#fff1ce','#fce0d6','#f8efd2']
+let key='lodowka-v1';const papers=['#fff1c8','#ffe0c9','#fff8e4','#dfecdf','#fff1ce','#fce0d6','#f8efd2']
 let data=JSON.parse(localStorage.getItem(key))||initial.map(text=>({text,liked:false})),only=false,current
 function save(next){
- try{localStorage.setItem(key,JSON.stringify(next));data=next;return true}
+ try{localStorage.setItem(key,JSON.stringify(next));data=next;window.dispatchEvent(new Event('recipechange'));return true}
  catch{alert('Nie udało się zapisać. Skopiuj treść przed zamknięciem.');return false}
 }
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ł','l')

@@ -1,4 +1,4 @@
-const copies=$('#copies'),message=$('#msg'),oldKey=key+'-before-import'
+const copies=$('#copies'),message=$('#msg'),oldKey=()=>key+'-before-import'
 let incoming
 function parseCopy(raw){
  const obj=JSON.parse(raw)
@@ -19,14 +19,14 @@ function combine(a,b){
 }
 function refreshCopies(){
  $('#count').textContent='Karteczki: '+data.length+' · Ulubione: '+data.filter(r=>r.liked).length
- $('#undo').hidden=!localStorage.getItem(oldKey)
+ $('#undo').hidden=!localStorage.getItem(oldKey())
  $('#review').hidden=true
 }
 $('#backup').onclick=()=>{refreshCopies();message.textContent='';copies.showModal()}
 $('#done').onclick=()=>copies.close()
 $('#download').onclick=()=>{
  const stamp=new Date().toISOString()
- const raw=JSON.stringify({format:key,date:stamp,recipes:data},null,2)
+ const raw=JSON.stringify({format:'lodowka-v1',date:stamp,recipes:data},null,2)
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}))
  link.download='Lodowka-'+stamp.slice(0,19).replaceAll(':','-')+'.json'
@@ -44,14 +44,14 @@ $('#file').onchange=async e=>{
  }catch{message.textContent='Nieprawidłowa kopia. Niczego nie zmieniono.'}
 }
 function applyCopy(next){
- try{localStorage.setItem(oldKey,JSON.stringify({format:key,recipes:data}))}
+ try{localStorage.setItem(oldKey(),JSON.stringify({format:'lodowka-v1',recipes:data}))}
  catch{message.textContent='Za mało miejsca na bezpieczny import.';return}
  if(!save(next))return
  only=false;q.value='';draw();refreshCopies();message.textContent='Gotowe. Poprzedni stan można odzyskać do następnego importu.'
 }
 $('#merge').onclick=()=>applyCopy(combine(data,incoming))
 $('#restore').onclick=()=>{if(confirm('Zastąpić wszystkie obecne karteczki i ulubione kopią z pliku?'))applyCopy(incoming)}
-$('#undo').onclick=()=>{if(confirm('Przywrócić poprzedni stan listy?'))applyCopy(parseCopy(localStorage.getItem(oldKey)))}
+$('#undo').onclick=()=>{if(confirm('Przywrócić poprzedni stan listy?'))applyCopy(parseCopy(localStorage.getItem(oldKey())))}
 if('serviceWorker' in navigator && location.protocol!=='file:'){
  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('#offline').textContent='Wersja offline jest gotowa.').catch(()=>$('#offline').textContent='Tryb offline niedostępny.')
 }

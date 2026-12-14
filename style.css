@@ -64,3 +64,14 @@ article img{float:right;width:clamp(90px,22vw,170px);mix-blend-mode:multiply;mar
 #done{float:right;font-size:30px;line-height:1}
 #copies small{color:#445a51}
 @media(max-width:900px){nav{gap:7px;min-width:0}label{min-width:0;padding:0 10px}#fav{flex:none}input{font-size:16px}}
+#family{position:relative;display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#fff8e9;box-shadow:0 2px 4px #25433770;color:#30584e}
+#family[data-state]:after{content:'';position:absolute;bottom:5px;right:4px;width:11px;height:11px;border:2px solid ivory;border-radius:50%;background:#d64b36}
+#family[data-state=ok]:after{background:#31855d}
+#family[data-state=busy]:after{background:#eeb340}
+#cloud{--paper:#fff3d4;width:min(94%,440px);height:auto;padding:24px;border-radius:15px;max-height:92dvh}
+#cloud::backdrop{background:#10291e88}
+#dismiss{float:right;font-size:30px}
+#cloud button:not(#dismiss),#signin input{width:100%;margin:5px 0;padding:12px;border-radius:22px;background:#316659;color:white}
+#signin input{background:#fff;color:#302718}
+#cloud #sendLocal{background:#a73228}
+@media(max-width:520px){#family,#fav,#backup{width:40px;height:40px}nav{gap:5px}label{height:42px}label svg{width:17px}label{gap:3px}}
