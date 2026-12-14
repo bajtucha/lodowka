@@ -1,0 +1,12 @@
+<!doctype html><html lang="pl"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="small.png"><meta name="theme-color" content="#99d6c7"><title>Moje przepisy</title><link rel=stylesheet href=style.css>
+<svg style="position:absolute;width:0;height:0"><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.4 5.4 0 0110-2 5.4 5.4 0 0110 2c0 6-7 10-10 13Z"/></symbol></svg>
+<main><aside></aside><header><h1>Moje przepisy</h1><nav><label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search placeholder="Szukaj przepisu…" aria-label="Szukaj przepisu" id=q></label><button id=fav aria-label="Tylko ulubione" title="Ulubione" aria-pressed=false><svg><use href="#heart"/></svg></button><button id="backup" aria-label="Kopia zapasowa" title="Kopia zapasowa"><svg viewBox="0 0 24 24"><path d="M4 3h16v5H4zM5 8v13h14V8M9 12h6"/></svg></button></nav></header>
+<section id=board></section><button id=add aria-label="Dodaj przepis">+</button></main>
+<dialog id=sheet><div id=bar><button id=leave>Zamknij</button><button id=action>Edytuj</button></div><article></article><textarea aria-label="Przepis" placeholder="Nazwa przepisu&#10;&#10;Składniki, proporcje, przygotowanie…"></textarea></dialog>
+<dialog id="copies" aria-labelledby="heading"><button id="done" aria-label="Zamknij">×</button><h2 id="heading">Kopia zapasowa</h2>
+<p id="count"></p><p>Zmiany są zapisane w tej przeglądarce. Zachowaj plik JSON na dysku lub w chmurze, zwłaszcza przed zmianą telefonu lub adresu strony.</p>
+<button id="download">Pobierz kopię JSON</button>
+<button id="upload">Wczytaj kopię JSON</button><input hidden type=file id="file" accept=".json,application/json">
+<div id="review" hidden><p id="details"></p><button id="merge">Dołącz do obecnych</button><button id="restore">Zastąp obecną listę</button></div>
+<button id="undo" hidden>Przywróć stan sprzed importu</button><p role="status" id="msg"></p><small id="offline"></small></dialog>
+<script src=data.js></script><script src=app.js></script><script src="backup.js"></script></html>
