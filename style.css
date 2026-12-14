@@ -86,12 +86,16 @@ article img{float:right;width:clamp(90px,22vw,170px);mix-blend-mode:multiply;mar
 #removed span{overflow-wrap:anywhere}
 #copies #removed button{width:auto;padding:9px 12px;font-size:15px}
 @media(max-width:420px){#bar{padding:10px 3%}#bar button{padding:0 12px;font-size:16px}}
-.portions{clear:both;margin:12px 0 18px;font:16px/1.4 nunito;white-space:normal}
-.portions div{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.portions button,.portions input{background:#fffcf0;border-radius:20px;box-shadow:0 1px 3px #50251044;min-height:42px;padding:4px 9px;text-align:center}
-.portions div button{min-width:40px}
-.portions button[aria-pressed=true],.portions>button{background:#316659;color:white}
-.portions input{width:54px}
-.portions input:focus{outline:2px solid #316659}
-.portions small:not(:empty){display:block;font-size:15px;margin:9px 0}
-article mark{background:#ffda70;color:#542918;border-radius:4px}
+.recipeChat{clear:both;margin:12px 0 20px;font:16px/1.45 nunito;white-space:normal}
+.recipeChat summary,.recipeChat button,.recipeChat a{display:inline-block;border-radius:22px;background:#316659;color:white;cursor:pointer;padding:11px 15px;text-decoration:none;box-shadow:0 2px 3px #50251033}
+.recipeChat summary::-webkit-details-marker{display:none}
+.recipeChat summary:after{content:" ＋"}
+.recipeChat[open] summary:after{content:" −"}
+.recipeChat .sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:7px}
+.recipeChat .sizes button{background:#fffcf0;color:#603524}
+.recipeChat input,#sheet .recipeChat textarea{display:block;width:100%;margin:12px 0;padding:12px;background:#fffdf6;border-radius:14px;font:16px/1.4 nunito}
+#sheet .recipeChat textarea{height:130px}
+.recipeChat :focus-visible{outline:2px solid #95372c;outline-offset:2px}
+.recipeChat p{margin:12px 0}
+.recipeChat p:empty{display:none}
+.recipeChat a{margin-top:6px}
