@@ -86,3 +86,12 @@ article img{float:right;width:clamp(90px,22vw,170px);mix-blend-mode:multiply;mar
 #removed span{overflow-wrap:anywhere}
 #copies #removed button{width:auto;padding:9px 12px;font-size:15px}
 @media(max-width:420px){#bar{padding:10px 3%}#bar button{padding:0 12px;font-size:16px}}
+.portions{clear:both;margin:12px 0 18px;font:16px/1.4 nunito;white-space:normal}
+.portions div{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.portions button,.portions input{background:#fffcf0;border-radius:20px;box-shadow:0 1px 3px #50251044;min-height:42px;padding:4px 9px;text-align:center}
+.portions div button{min-width:40px}
+.portions button[aria-pressed=true],.portions>button{background:#316659;color:white}
+.portions input{width:54px}
+.portions input:focus{outline:2px solid #316659}
+.portions small:not(:empty){display:block;font-size:15px;margin:9px 0}
+article mark{background:#ffda70;color:#542918;border-radius:4px}

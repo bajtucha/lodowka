@@ -39,10 +39,7 @@ function mode(edit){
  let [title,...lines]=data[current].text.split('\n')
  article.replaceChildren();let h=document.createElement('h2');h.textContent=title;article.append(h)
  let photo=document.createElement('img');photo.src='dishes/'+picture(current,title)+'.webp';photo.alt='';h.prepend(photo)
- for(let part of lines.join('\n').trim().split(/(https?:\/\/[^\s]+)/g)){
- if(part.startsWith('http')&&/^https?:\/\//.test(part)){let link=document.createElement('a');link.href=link.textContent=part;link.target='_blank';link.rel='noopener noreferrer';article.append(link)}
- else article.append(part)
- }
+ portionView(article,title,lines.join('\n').trim())
  }
 }
 function show(i,e){
