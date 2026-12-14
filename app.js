@@ -14,7 +14,8 @@ function picture(i,title){
 }
 function draw(){
  board.replaceChildren();fav.setAttribute('aria-pressed',only)
- data.forEach(({text,liked},i)=>{
+ data.forEach(({text,liked,deleted},i)=>{
+ if(deleted)return
  if(only&&!liked||!norm(text).includes(norm(q.value.trim())))return
  const [title,...lines]=text.split('\n'),card=document.createElement('div')
  card.className='note'
@@ -28,11 +29,11 @@ function draw(){
  like.onclick=()=>{let next=data.slice();next[i]={text,liked:!liked};if(save(next))draw()}
  board.append(card)
  })
- if(!board.children.length)board.textContent=only&&!q.value?'Dotknij serduszka na karteczce, aby dodać ją do ulubionych.':'Brak pasujących przepisów.'
+ if(!board.children.length)board.textContent=data.every(r=>r.deleted)?'Wszystkie kartki są w koszu. Przywrócisz je przez ikonę pudełka.':only&&!q.value?'Dotknij serduszka na karteczce, aby dodać ją do ulubionych.':'Brak pasujących przepisów.'
 }
 function mode(edit){
  sheet.classList.toggle('edit',edit);action.textContent=edit?'Zapisz':'Edytuj';leave.textContent=edit?'Anuluj':'Zamknij'
- sheet.scrollTop=0
+ sheet.scrollTop=0;keepAwake()
  if(edit){field.value=data[current]?.text||'';field.focus();field.setSelectionRange(0,0)}
  else{
  let [title,...lines]=data[current].text.split('\n')
@@ -66,3 +67,43 @@ action.onclick=()=>{
 }
 $('#add').onclick=e=>show(data.length,e)
 q.oninput=draw;fav.onclick=()=>{only=!only;draw()};draw()
+
+$('#trash').onclick=()=>{
+ const r=data[current]
+ if(!r||!confirm('Przenieść „'+r.text.split('\n')[0]+'” do kosza? Przywrócisz przepis przez ikonę pudełka → Kosz.'))return
+ const next=data.slice();next[current]={...r,deleted:true}
+ if(save(next)){sheet.close();draw()}
+}
+
+const sun=$('#sun')
+let lock=null,requesting=false,enabled=true
+function reading(){return enabled&&sheet.open&&!sheet.classList.contains('edit')&&!document.hidden}
+function showLock(active){
+ sun.setAttribute('aria-pressed',String(active))
+ sun.title=active?'Ekran pozostanie włączony. Dotknij, by wyłączyć.':'Nie wygaszaj ekranu'
+}
+async function keepAwake(){
+ if(!reading()){
+  const previous=lock;lock=null;showLock(false)
+  if(previous)await previous.release().catch(()=>{})
+  return
+ }
+ if(lock||requesting||!navigator.wakeLock)return
+ requesting=true
+ try{
+  const token=await navigator.wakeLock.request('screen')
+  if(!reading()||token.released){await token.release();return}
+  lock=token;showLock(true)
+  token.addEventListener('release',()=>{if(lock===token){lock=null;showLock(false)}},{once:true})
+ }catch{showLock(false)}
+ finally{requesting=false}
+}
+sun.onclick=async()=>{
+ enabled=!lock
+ await keepAwake()
+ if(enabled&&!lock)alert('Telefon nie zezwolił na utrzymanie włączonego ekranu. Sprawdź tryb oszczędzania baterii.')
+}
+sheet.addEventListener('close',()=>{enabled=true;keepAwake()})
+document.addEventListener('visibilitychange',keepAwake)
+window.addEventListener('pageshow',keepAwake)
+window.addEventListener('pagehide',()=>{if(lock)lock.release().catch(()=>{})})

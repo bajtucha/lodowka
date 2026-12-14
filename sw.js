@@ -1,4 +1,4 @@
-const prefix='lodowka-'+self.registration.scope+'-',version=prefix+'2'
+const prefix='lodowka-'+self.registration.scope+'-',version=prefix+'3'
 const files=['./','index.html','app.js','data.js','backup.js','client.js','cloud.js','style.css','manifest.webmanifest','paper.svg','small.png','icon.png','fridge.webp',...Array.from({length:64},(_,i)=>'dishes/'+i+'.webp'),...['caveat-700','pacifico-400','nunito-500'].flatMap(x=>['latin','latin-ext'].map(y=>x.split('-')[0]+'-'+y+'-'+x.split('-')[1]+'-normal.woff2'))]
 const urls=new Set(files.map(x=>new URL(x,self.registration.scope).href))
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))

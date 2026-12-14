@@ -67,7 +67,7 @@ async function sync(){
  if(data!==sending){setTimeout(sync,250);return}
  }else remember(remote)
  pending=false
- status('Zsynchronizowano · '+data.length+' karteczek · '+new Date().toLocaleTimeString('pl-PL'),'ok')
+ status('Zsynchronizowano · '+data.filter(r=>!r.deleted).length+' karteczek · '+new Date().toLocaleTimeString('pl-PL'),'ok')
  }catch{status('Brak synchronizacji. Sprawdź połączenie i spróbuj ponownie. Zmiany pozostają na urządzeniu.','error')}
  finally{busy=false}
 }
@@ -104,7 +104,7 @@ window.addEventListener('recipechange',()=>{if(uid){pending=true;status('Czekam 
 for(const el of [copies,sheet])el.addEventListener('close',()=>{if(uid)sync()})
 window.addEventListener('online',sync)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
-window.addEventListener('storage',e=>{if(e.key==='lodowka-auth'&&!e.newValue&&uid){sheet.close();copies.close();reset()}else if(e.key===key&&e.newValue&&!sheet.open){data=JSON.parse(e.newValue);draw()}})
+window.addEventListener('storage',e=>{if(e.key==='lodowka-auth'&&!e.newValue&&uid){sheet.close();copies.close();reset()}else if(e.key===key&&e.newValue&&!sheet.open){data=JSON.parse(e.newValue);draw();if(copies.open)refreshCopies()}})
 setInterval(()=>{if(uid&&!document.hidden)sync()},60000)
 sync()
 })()

@@ -75,3 +75,14 @@ article img{float:right;width:clamp(90px,22vw,170px);mix-blend-mode:multiply;mar
 #signin input{background:#fff;color:#302718}
 #cloud #sendLocal{background:#a73228}
 @media(max-width:520px){#family,#fav,#backup{width:40px;height:40px}nav{gap:5px}label{height:42px}label svg{width:17px}label{gap:3px}}
+#sheet.edit #sun,#sheet.edit #trash{display:none}
+#bar{gap:5px}
+#bar #sun,#bar #trash{display:grid;place-items:center;padding:0;width:44px;color:#96392e}
+#bar #sun{font-size:26px;color:#726958}
+#bar #sun[aria-pressed=true]{background:#ffd264;color:#613a12}
+#bin{border-block:1px solid #aa734760;padding:12px 0}
+#bin summary{cursor:pointer;color:#973a2b;font-weight:bold}
+#removed>div{display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid #aa734736}
+#removed span{overflow-wrap:anywhere}
+#copies #removed button{width:auto;padding:9px 12px;font-size:15px}
+@media(max-width:420px){#bar{padding:10px 3%}#bar button{padding:0 12px;font-size:16px}}

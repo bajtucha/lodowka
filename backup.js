@@ -5,24 +5,42 @@ function parseCopy(raw){
  if(obj.format!=='lodowka-v1'||!Array.isArray(obj.recipes)||!obj.recipes.length)throw Error()
  return obj.recipes.map(r=>{
   if(typeof r?.text!=='string'||!r.text.trim()||typeof r.liked!=='boolean')throw Error()
-  return {text:r.text,liked:r.liked}
+  const item={text:r.text,liked:r.liked}
+  if(r.deleted===true)item.deleted=true
+  return item
  })
 }
 function combine(a,b){
  const result=a.map(r=>({...r}))
  for(const r of b){
   const found=result.find(x=>x.text===r.text)
-  if(found) found.liked ||=r.liked
+  if(found){found.liked ||=r.liked;if(!r.deleted)delete found.deleted}
   else result.push({...r})
  }
  return result
 }
 function refreshCopies(){
- $('#count').textContent='Karteczki: '+data.length+' · Ulubione: '+data.filter(r=>r.liked).length
+ const active=data.filter(r=>!r.deleted)
+ $('#count').textContent='Karteczki: '+active.length+' · Ulubione: '+active.filter(r=>r.liked).length
+ $('#binCount').textContent=data.length-active.length
+ const list=$('#removed');list.replaceChildren()
+ data.forEach((r,i)=>{
+  if(!r.deleted)return
+  const row=document.createElement('div'),label=document.createElement('span'),restore=document.createElement('button')
+  label.textContent=r.text.split('\n')[0]
+  restore.textContent='Przywróć'
+  restore.onclick=()=>{
+   if(data[i]!==r)return refreshCopies()
+   const next=data.slice();next[i]={text:r.text,liked:r.liked}
+   if(save(next)){only=false;q.value='';draw();refreshCopies();message.textContent='Przywrócono: '+label.textContent}
+  }
+  row.append(label,restore);list.append(row)
+ })
+ if(!list.children.length)list.textContent='Kosz jest pusty.'
  $('#undo').hidden=!localStorage.getItem(oldKey())
  $('#review').hidden=true
 }
-$('#backup').onclick=()=>{refreshCopies();message.textContent='';copies.showModal()}
+$('#backup').onclick=()=>{$('#bin').open=false;refreshCopies();message.textContent='';copies.showModal()}
 $('#done').onclick=()=>copies.close()
 $('#download').onclick=()=>{
  const stamp=new Date().toISOString()
